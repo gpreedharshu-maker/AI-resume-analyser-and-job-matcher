@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef7ff 0%,
+                    #f8f4ff 50%,
+                    #f1faff 100%
+                );
+
+            color: #24324a;
+
+        }
+
+
+        /* =========================
+           Navigation
+        ========================= */
+
+        .navbar {
+
+            width: 100%;
+
+            padding: 20px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: rgba(255,255,255,0.75);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom:
+                1px solid rgba(100,120,160,0.10);
+
+        }
+
+
+        .logo {
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+            color: #4355b9;
+
+        }
+
+
+        .logo span {
+
+            color: #7b61c9;
+
+        }
+
+
+        .nav-badge {
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            background: #edf0ff;
+
+            color: #5364c7;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+        }
+
+
+        /* =========================
+           Main
+        ========================= */
+
+        .main {
+
+            width: 90%;
+
+            max-width: 1100px;
+
+            margin: 45px auto 70px;
+
+        }
+
+
+        .hero {
+
+            text-align: center;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .hero-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dcecff,
+                    #eee3ff
+                );
+
+            font-size: 32px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(90,100,180,0.10);
+
+        }
+
+
+        .hero h1 {
+
+            margin-top: 20px;
+
+            font-size: 38px;
+
+            color: #26385d;
+
+        }
+
+
+        .hero p {
+
+            margin-top: 12px;
+
+            color: #68758c;
+
+            font-size: 16px;
+
+        }
+
+
+        /* =========================
+           Result Container
+        ========================= */
+
+        .result-container {
+
+            background: rgba(255,255,255,0.92);
+
+            border-radius: 24px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 15px 45px
+                rgba(75,85,130,0.10);
+
+            border:
+                1px solid rgba(255,255,255,0.9);
+
+        }
+
+
+        .result-heading {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .result-heading h2 {
+
+            color: #2d3d62;
+
+            font-size: 23px;
+
+        }
+
+
+        .ai-badge {
+
+            padding: 7px 13px;
+
+            border-radius: 20px;
+
+            background: #eef1ff;
+
+            color: #5668cf;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================
+           Analysis
+        ========================= */
+
+        .analysis {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8fbff,
+                    #faf7ff
+                );
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            border:
+                1px solid #e7eafb;
+
+        }
+
+
+        .analysis pre {
+
+            white-space: pre-wrap;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            color: #46546b;
+
+        }
+
+
+        /* =========================
+           Learn Section
+        ========================= */
+
+        .learn-box {
+
+            margin-top: 35px;
+
+            padding: 28px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #edf6ff,
+                    #f5efff
+                );
+
+            border:
+                1px solid #e4e6fa;
+
+        }
+
+
+        .learn-header {
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .learn-header h2 {
+
+            font-size: 24px;
+
+            color: #2f3f68;
+
+        }
+
+
+        .learn-header p {
+
+            margin-top: 8px;
+
+            color: #69758a;
+
+        }
+
+
+        /* =========================
+           Job Role
+        ========================= */
+
+        .role-label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: 600;
+
+            color: #46536c;
+
+        }
+
+
+        .role-input {
+
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border: 1px solid #dfe3f0;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: white;
+
+            font-size: 15px;
+
+            color: #35415b;
+
+            margin-bottom: 22px;
+
+            transition: 0.2s;
+
+        }
+
+
+        .role-input:focus {
+
+            border-color: #7583df;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(117,131,223,0.10);
+
+        }
+
+
+        /* =========================
+           Skill Cards
+        ========================= */
+
+        .skill-list {
+
+            display: grid;
+
+            gap: 14px;
+
+        }
+
+
+        .skill-card {
+
+            background: rgba(255,255,255,0.95);
+
+            padding: 18px 20px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 18px;
+
+            border:
+                1px solid #e5e7f1;
+
+            transition: 0.25s;
+
+        }
+
+
+        .skill-card:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 22px
+                rgba(80,90,140,0.09);
+
+        }
+
+
+        .skill-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+        }
+
+
+        .skill-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #eef1ff;
+
+            font-size: 19px;
+
+        }
+
+
+        .skill-name {
+
+            font-weight: 600;
+
+            color: #35425e;
+
+            font-size: 15px;
+
+        }
+
+
+        .learn-btn {
+
+            border: none;
+
+            padding: 11px 17px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-weight: 600;
+
+            font-size: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6678dc,
+                    #8870d2
+                );
+
+            transition: 0.25s;
+
+            white-space: nowrap;
+
+        }
+
+
+        .learn-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 7px 17px
+                rgba(100,110,210,0.25);
+
+        }
+
+
+        /* =========================
+           No Skills
+        ========================= */
+
+        .no-skills {
+
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 18px;
+
+            color: #68758a;
+
+            text-align: center;
+
+        }
+
+
+        /* =========================
+           Footer
+        ========================= */
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            color: #7a8496;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================
+           Mobile
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 17px 5%;
+
+            }
+
+
+            .main {
+
+                width: 94%;
+
+                margin-top: 30px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 29px;
+
+            }
+
+
+            .result-container {
+
+                padding: 20px;
+
+            }
+
+
+            .result-heading {
+
+                align-items: flex-start;
+
+                gap: 10px;
+
+                flex-direction: column;
+
+            }
+
+
+            .skill-card {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .learn-btn {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     Navigation
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        Career<span>AI</span>
+
+    </div>
+
+    <div class="nav-badge">
+
+        AI Career Mentor
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     Main
+========================= -->
+
+<main class="main">
+
+
+    <section class="hero">
+
+        <div class="hero-icon">
+
+            
+
+        </div>
+
+        <h1>
+
+            AI Resume Analyzer
+
+        </h1>
+
+        <p>
+
+            Discover your strengths, skill gaps and
+            career opportunities with AI.
+
+        </p>
+
+    </section>
+
+
+
+    {% if result %}
+
+
+    <div class="result-container">
+
+
+        <!-- Analysis Heading -->
+
+        <div class="result-heading">
+
+            <h2>
+
+                Resume Analysis
+
+            </h2>
+
+            <span class="ai-badge">
+
+                ✦ AI GENERATED
+
+            </span>
+
+        </div>
+
+
+
+        <!-- AI Result -->
+
+        <div class="analysis">
+
+            <pre>{{ result }}</pre>
+
+        </div>
+
+
+
+        <!-- Learn Skills -->
+
+        {% if missing_skills %}
+
+        <section class="learn-box">
+
+
+            <div class="learn-header">
+
+                <h2>
+
+                    🚀 Build Your Missing Skills
+
+                </h2>
+
+                <p>
+
+                    AI identified these skills as opportunities
+                    for your career growth. Choose one to start
+                    a personalized learning plan.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- Target Role -->
+
+            <label class="role-label">
+
+                Target Job Role
+
+            </label>
+
+
+            <input
+
+                type="text"
+
+                id="jobRole"
+
+                class="role-input"
+
+                placeholder="Example: Data Analyst, Python Developer, AI Engineer"
+
+            >
+
+
+
+            <!-- Skills -->
+
+            <div class="skill-list">
+
+
+                {% for skill in missing_skills %}
+
+
+                <div class="skill-card">
+
+
+                    <div class="skill-left">
+
+                        <div class="skill-icon">
+
+                            🎯
+
+                        </div>
+
+                        <span class="skill-name">
+
+                            {{ skill }}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <form
+
+                        action="/learn"
+
+                        method="POST"
+
+                    >
+
+                        <input
+
+                            type="hidden"
+
+                            name="skill"
+
+                            value="{{ skill }}"
+
+                        >
+
+
+                        <input
+
+                            type="hidden"
+
+                            name="role"
+
+                            class="role-value"
+
+                            value=""
+
+                        >
+
+
+                        <button
+
+                            type="submit"
+
+                            class="learn-btn"
+
+                            onclick="setRole(this)"
+
+                        >
+
+                            📚 Learn This Skill
+
+                        </button>
+
+                    </form>
+
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </section>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    {% endif %}
+
+
+
+    <div class="footer">
+
+        AI-powered career guidance • Learn smarter • Build better
+
+    </div>
+
+
+</main>
+
+
+
+<script>
+
+function setRole(button) {
+
+    const roleInput =
+        document.getElementById("jobRole");
+
+    const form =
+        button.closest("form");
+
+    const hiddenRole =
+        form.querySelector(".role-value");
+
+
+    if (roleInput.value.trim() === "") {
+
+        hiddenRole.value =
+            "General Career Development";
+
+    }
+
+    else {
+
+        hiddenRole.value =
+            roleInput.value.trim();
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

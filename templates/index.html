@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='job.css') }}">
+</head>
+<body>
+    <h1 class="hero-title">BUILT IT RGHT.GET HIRED FASTER</h1>
+    <p class="hero-sub">
+    AI-powered insights to optimize your resume and match you with the right opportunities.
+</p>
+
+
+    <nav class="navbar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        ResumeAI
+    </div>
+
+    <!-- MENU -->
+    <ul class="nav-links">
+        
+        <li><a href="#">Resume Checker</a></li>
+        <li><a href="#">Job Matcher</a></li>
+        <li><a href="#">Tools</a></li>
+        <li><a href="#">Resources</a></li>
+    </ul>
+
+    <!-- BUTTONS -->
+    <div class="nav-buttons">
+        <button class="login">Log in</button>
+        <button class="signup">Sign up</button>
+    </div>
+
+</nav>
+<h1 style="color: palevioletred;">AI Resume Analyzer</h1>
+
+
+
+    <form method="POST" action="/checker" enctype="multipart/form-data" class="hero-box">
+
+    <h1>Get noticed, get hired faster</h1>
+
+    <p>
+        Upload or paste your resume and get AI-powered insights instantly.
+    </p>
+
+    
+    <textarea name="resume_text" placeholder="Paste your resume here..."></textarea>
+
+    <div class="divider">OR</div>
+
+    <input type="file" name="resume" accept=".pdf">
+
+    
+    <button type="submit" class="main-btn">
+        Analyze Resume 
+    </button>
+
+</form>
+
+
+
+<div class="main">
+
+    <!-- LEFT -->
+    <div class="left">
+        <h1>Check Your Resume Score Instantly </h1>
+        <p>
+            Upload your resume and get an ATS score, feedback, and improvement tips powered by AI.
+        </p>
+
+
+        <!-- INFO -->
+        <div class="info-section">
+            <h2>How Our AI Scores Your Resume</h2>
+
+            <div class="tier-card">
+                <h3>SUMMARY</h3>
+                <p> Generates a short professional summary of your profile so you can understand how recruiters may view your resume.</p>
+            </div>
+
+            <div class="tier-card">
+                <h3> Content Quality</h3>
+                <p>Analyzes achievements, clarity, grammar, and impact.</p>
+            </div>
+            <div class="tier-card">
+                <h3> Strength Identification</h3>
+                <p> Highlights your key strengths such as technical skills, projects, and achievements that make your resume stand out.
+             </p>
+
+            </div>
+            <div class="tier-card">
+        <h3> Improvement Suggestions</h3>
+        <p>
+            Provides practical tips to enhance your resume, improve readability, and increase your chances of getting shortlisted.
+        </p>
+    </div>
+        </div>
+    </div>
+
+   
+
+</div>
+<div class="image-box">
+<img src="https://cdn.prod.website-files.com/62775a91cc3db44c787149de/65fb3a0354866f1cef113e88_Image5_Jobmatching.png" >
+</div>
+<div class="features-section">
+
+    <h2 class="features-title">Features</h2>
+    <p class="features-sub">Everything you need to improve your resume</p>
+
+    <div class="features-grid">
+
+        <div class="feature-card pastel-blue">
+            <h3>AI-Powered Analysis</h3>
+            <p>
+                Get smart insights on your resume and understand what recruiters are really looking for.
+            </p>
+        </div>
+
+        <div class="feature-card pastel-orange">
+            <h3>Keyword Optimization</h3>
+            <p>
+                Identify missing keywords and improve your chances of passing ATS systems.
+            </p>
+        </div>
+
+        <div class="feature-card pastel-green">
+            <h3>Score Everything</h3>
+            <p>
+                Receive a detailed score based on ATS compatibility and content quality.
+            </p>
+        </div>
+
+        <div class="feature-card pastel-purple">
+            <h3>Easy to Use</h3>
+            <p>
+                Simple interface designed to help you quickly analyze and improve your resume.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+<section class="career-flow">
+
+```
+<div class="flow-heading">
+    <span>YOUR NEXT STEP</span>
+    <h2>From Resume to Career Ready</h2>
+    <p>Analyze. Identify. Learn. Grow.</p>
+</div>
+
+<div class="flow-grid">
+
+    <div class="flow-card">
+        <div class="flow-icon">01</div>
+        <h3>Analyze</h3>
+        <p>Get an AI-powered review of your resume and career strengths.</p>
+    </div>
+
+    <div class="flow-card">
+        <div class="flow-icon">02</div>
+        <h3>Identify</h3>
+        <p>Discover missing skills and job roles that match your profile.</p>
+    </div>
+
+    <div class="flow-card">
+        <div class="flow-icon">03</div>
+        <h3>Learn</h3>
+        <p>Build missing skills with a personalized AI learning roadmap.</p>
+    </div>
+
+    <div class="flow-card">
+        <div class="flow-icon">04</div>
+        <h3>Grow</h3>
+        <p>Strengthen your profile, build projects and move closer to your career goals.</p>
+    </div>
+
+</div>
+```
+
+</section>
+
+<style>
+
+.career-flow {
+    padding: 75px 8%;
+    background: linear-gradient(135deg, #f8fafc, #fff7ed);
+}
+
+.flow-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.flow-heading span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #a0522d;
+}
+
+.flow-heading h2 {
+    margin: 10px 0 8px;
+    font-size: 36px;
+    color: #202124;
+}
+
+.flow-heading p {
+    color: #64748b;
+}
+
+.flow-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.flow-card {
+    padding: 28px 22px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    transition: .3s ease;
+}
+
+.flow-card:hover {
+    transform: translateY(-7px);
+    border-color: #c08457;
+    box-shadow: 0 14px 30px rgba(80,50,30,.10);
+}
+
+.flow-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff0df;
+    color: #9a4d26;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.flow-card h3 {
+    margin-bottom: 9px;
+    color: #292524;
+}
+
+.flow-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+@media (max-width: 850px) {
+    .flow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .flow-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flow-heading h2 {
+        font-size: 28px;
+    }
+}
+
+</style>
+<section class="closing-section">
+
+```
+<div class="closing-content">
+
+    <div class="closing-badge">AI CAREER ASSISTANT</div>
+
+    <h2>Build Better. Learn Smarter. <span>Grow Faster.</span></h2>
+
+    <p>
+        Your career journey doesn't end with a resume analysis.
+        Use AI-powered insights to discover your skill gaps,
+        explore suitable roles and build the skills you need for your future.
+    </p>
+
+    <div class="closing-line"></div>
+
+    <h3>Thank you for using our AI Resume Analyzer. ✨</h3>
+
+    <small>
+        Analyze your resume • Discover your potential • Build your future
+    </small>
+
+</div>
+```
+
+</section>
+
+<style>
+
+.closing-section {
+    padding: 90px 20px;
+    text-align: center;
+    background: #202124;
+    color: white;
+}
+
+.closing-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.closing-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid #c08457;
+    border-radius: 30px;
+    color: #d6a77a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.closing-content h2 {
+    font-size: 38px;
+    margin: 0 0 18px;
+    line-height: 1.2;
+}
+
+.closing-content h2 span {
+    color: #d6a77a;
+}
+
+.closing-content p {
+    max-width: 650px;
+    margin: auto;
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.closing-line {
+    width: 55px;
+    height: 2px;
+    background: #d6a77a;
+    margin: 30px auto;
+}
+
+.closing-content h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.closing-content small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+</style>
+
+
+{% if result %}
+
+<h2> AI Analysis Result</h2>
+
+<div style="white-space: pre-wrap; border:1px solid #ccc; padding:15px;">
+    {{ result }}
+</div>
+
+{% endif %}
+
+
+
+</body>
+</html>
